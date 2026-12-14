@@ -58,7 +58,7 @@ BOARD_MKBOOTIMG_ARGS += --header_version $(BOARD_BOOTIMG_HEADER_VERSION)
 BOARD_MKBOOTIMG_ARGS += --second_offset $(BOARD_SECOND_OFFSET)
 
 # Kernel config
-TARGET_KERNEL_CONFIG := exynos9611-$(TARGET_DEVICE)_defconfig
+TARGET_KERNEL_CONFIG := exynos9611_$(TARGET_DEVICE)_defconfig
 
 # Broken Build Rules
 BUILD_BROKEN_DUP_RULES := true
@@ -82,6 +82,7 @@ $(call soong_config_set_bool,samsungCameraVars,needs_sec_reserved_field,true)
 ## Kernel
 BOARD_KERNEL_IMAGE_NAME := Image
 TARGET_KERNEL_NO_GCC := true
+TARGET_KERNEL_ADDITIONAL_FLAGS += DTC_FLAGS=-@
 
 ## Keymaster
 $(call soong_config_set,samsungVars,target_keymaster4_library,//vendor/samsung/universal9611-common:libskeymaster4device)
