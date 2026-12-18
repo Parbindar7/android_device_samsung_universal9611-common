@@ -11,6 +11,18 @@
             "ResetOnInit": true
         },
         {
+            "Name": "TABoost",
+            "Path": "/dev/cpuctl/top-app/cpu.uclamp.min",
+            "Values": [
+                "0",
+		"30",
+		"40",
+                "50"
+            ],
+            "DefaultIndex": 0,
+            "ResetOnInit": true
+        },
+        {
             "Name": "LowPowerProximity",
             "Path": "/sys/devices/virtual/sec/tsp/cmd",
             "Values": [
@@ -42,16 +54,34 @@
     ],
     "Actions": [
         {
-            "PowerHint": "SUSTAINED_PERFORMANCE",
+            "PowerHint": "INTERACTION",
             "Node": "GPUMinFreq",
             "Duration": 0,
             "Value": "455000"
         },
         {
             "PowerHint": "INTERACTION",
-            "Node": "GPUMinFreq",
+            "Node": "TABoost",
             "Duration": 0,
-            "Value": "455000"
+            "Value": "40"
+        },
+        {
+            "PowerHint": "LAUNCH",
+            "Node": "GPUMinFreq",
+            "Duration": 5000,
+            "Value": "949000"
+        }
+        {
+            "PowerHint": "LAUNCH",
+            "Node": "TABoost",
+            "Duration": 5000,
+            "Value": "50"
+        },
+        {
+            "PowerHint": "INTERACTIVE",
+            "Node": "TABoost",
+            "Duration": 1500,
+            "Value": "30"
         },
         {
             "PowerHint": "INTERACTIVE",
