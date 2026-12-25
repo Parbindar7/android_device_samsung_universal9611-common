@@ -64,6 +64,7 @@
 
 # Camera
 /sys/devices/virtual/camera/flash/rear_flash                  u:object_r:sysfs_camera_writable:s0
+/sys/devices/platform/sm5713-fled/camera/flash/rear_flash     u:object_r:sysfs_camera_writable:s0
 /sys/devices/virtual/camera/rear/fw_update                    u:object_r:sysfs_camera_writable:s0
 /sys/devices/virtual/camera/rear/ssrm_camera_info             u:object_r:sysfs_camera_writable:s0
 /sys/devices/virtual/camera(/.*)                              u:object_r:sysfs_camera:s0
@@ -74,6 +75,7 @@
 
 # Sensors
 /sys/devices/platform/11980000.contexthub(/.*)                u:object_r:sysfs_iio:s0
+/sys/devices/platform/11980000.contexthub/wakeup(/.*)         u:object_r:sysfs_wakeup:s0
 /sys/devices/platform/11c30000.adc(/.*)                       u:object_r:sysfs_iio:s0
 /sys/devices/platform/11980000.contexthub(/.*)/buffer/enable  u:object_r:sysfs_sensors_writable:s0
 /sys/devices/platform/11980000.contexthub(/.*)/buffer/length  u:object_r:sysfs_sensors_writable:s0

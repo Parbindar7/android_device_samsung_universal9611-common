@@ -1,18 +1,13 @@
 import init.gps.rc
 
 on early-init
+    exec u:r:vendor_modprobe:s0 root root -- /vendor/bin/modprobe -d /vendor_dlkm/lib/modules --all=/vendor_dlkm/lib/modules/modules.load
     mkdir /mnt/vendor/efs 0771 radio system
     mkdir /mnt/vendor/cpefs 0771 radio system
     mkdir /mnt/vendor/persist 0771 system system
 
 on init
-    # Set permissions for persist partition
-    mkdir /persist 0771 system system
-
     # See storage config details at http://source.android.com/tech/storage/
-    mkdir /storage/sdcard 0000 root root
-    mkdir /storage/usb1 0000 root root
-    mkdir /storage/usb2 0000 root root
     mkdir /mnt/media_rw/sdcard 0700 media_rw media_rw
     mkdir /mnt/media_rw/usb1 0700 media_rw media_rw
     mkdir /mnt/media_rw/usb2 0700 media_rw media_rw
@@ -21,7 +16,6 @@ on init
 
     # Support legacy paths
     symlink /storage/sdcard /mnt/ext_sd
-    symlink /data/app /factory
 
     #Reactivation Lock
     symlink /dev/block/platform/13520000.ufs/by-name/steady /dev/block/steady
@@ -68,7 +62,6 @@ on init
     write /sys/block/sda/queue/iostats 0
     write /sys/block/sda/queue/read_ahead_kb 512
     write /sys/block/sda/queue/nr_requests 64
-    write /sys/block/sda/queue/iosched/slice_idle 0
 
     write /dev/sys/fs/by-name/userdata/iostat_enable 0
 
@@ -120,7 +113,6 @@ on post-fs-data
 #   chown vendor_spay system /dev/mst_ctrl
 #   chmod 0660 /dev/mst_ctrl
 
-on post-fs
 # TEEGRIS service
     mkdir /data/vendor/tee 0700 system system
 
@@ -139,7 +131,6 @@ on post-fs
     mkdir /data/exynos/gnss/gps 0771 system system
 
 # Log data folder
-    mkdir /data/exynos/log 0771 radio system
     mkdir /data/vendor 0771 root system
     mkdir /data/vendor/log 0771 root system
     mkdir /data/vendor/log/abox 0771 audioserver system
@@ -230,14 +221,9 @@ on post-fs
 
 
 # HWC & CBD data
-    mkdir /data/vendor/log 0771 system system
     mkdir /data/vendor/log/hwc 0771 system graphics
-    rm /data/vendor/log/hwc_error_log.txt
-    write /data/vendor/log/hwc_error_log.txt ""
     mkdir /data/vendor/log/cbd 0771 system radio
     mkdir /data/vendor/log/cbd/err 0771 system radio
-    rm /data/vendor/log/cbd/err/last_sr_info_umts
-    write /data/vendor/log/cbd/err/last_sr_info_umts ""
 
 # permissions for bluetooth.
     setprop ro.bt.bdaddr_path "/mnt/vendor/efs/bluetooth/bt_addr"
@@ -272,6 +258,10 @@ on post-fs
 #    chmod 0660 /dev/mst_ctrl
 
 on boot
+# Charging control
+    chown system system /sys/class/power_supply/battery/charging_enabled
+    chmod 0664 /sys/class/power_supply/battery/charging_enabled
+
 # Performance
     chown root root /sys/class/input_booster/touch/level
     chmod 0644 /sys/class/input_booster/touch/level
