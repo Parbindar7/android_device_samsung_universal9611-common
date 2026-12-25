@@ -5,9 +5,21 @@
             "Path": "/sys/kernel/gpu/gpu_min_clock",
             "Values": [
                 "949000",
-                "455000",
-                "260000"
+                "385000",
+                "156000"
             ],
+            "DefaultIndex": 2,
+            "ResetOnInit": true
+        },
+        {
+            "Name": "TABoost",
+            "Path": "/dev/cpuctl/top-app/cpu.uclamp.min",
+            "Values": [
+                "50",
+                "30",
+                "0"
+            ],
+            "DefaultIndex": 2,
             "ResetOnInit": true
         },
         {
@@ -45,13 +57,25 @@
             "PowerHint": "SUSTAINED_PERFORMANCE",
             "Node": "GPUMinFreq",
             "Duration": 0,
-            "Value": "455000"
+            "Value": "385000"
         },
         {
             "PowerHint": "INTERACTION",
             "Node": "GPUMinFreq",
-            "Duration": 0,
-            "Value": "455000"
+            "Duration": 500,
+            "Value": "385000"
+        },
+        {
+            "PowerHint": "INTERACTION",
+            "Node": "TABoost",
+            "Duration": 500,
+            "Value": "30"
+        },
+        {
+            "PowerHint": "LAUNCH",
+            "Node": "TABoost",
+            "Duration": 2000,
+            "Value": "50"
         },
         {
             "PowerHint": "INTERACTIVE",

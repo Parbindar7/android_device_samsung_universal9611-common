@@ -1,9 +1,6 @@
 ## Adoptable Storage
 ro.crypto.volume.options=aes-256-xts:aes-256-cts:v2
 
-## APK Verity
-ro.apk_verity.mode=2
-
 ## Audio
 audio.offload.min.duration.secs=30
 aaudio.mmap_policy=2
@@ -52,9 +49,6 @@ ro.lmk.kill_timeout_ms=100
 
 ## Power HAL
 vendor.powerhal.disp.idle_support=false
-
-# Filesystem
-fs_mgr.overlayfs.prefer_cache_backing_storage=true
 
 ## Media
 debug.stagefright.c2inputsurface=-1
