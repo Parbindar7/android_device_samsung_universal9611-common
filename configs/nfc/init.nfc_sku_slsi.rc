@@ -1,0 +1,22 @@
+service vendor.sec_nfc_hal_service /vendor/bin/hw/android.hardware.nfc-service.sec
+    override
+    class hal
+    user nfc
+    group nfc
+    disabled
+
+# Start the SLSI NFC HAL only on NFC-equipped SKUs
+on property:ro.boot.product.hardware.sku=hce
+    start vendor.sec_nfc_hal_service
+
+on property:ro.boot.product.hardware.sku=hceese
+    start vendor.sec_nfc_hal_service
+
+on property:ro.boot.product.hardware.sku=hcesim
+    start vendor.sec_nfc_hal_service
+
+on property:ro.boot.product.hardware.sku=hcesimese
+    start vendor.sec_nfc_hal_service
+
+on property:ro.boot.product.hardware.sku=disabled
+    stop vendor.sec_nfc_hal_service
