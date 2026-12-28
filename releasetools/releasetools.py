@@ -15,7 +15,18 @@
 # limitations under the License.
 
 import common
+import os
 import re
+
+def FullOTA_InstallBegin(info):
+  repart_path = os.path.join(info.info_dict["tool_extensions"], "repartition.sh")
+  with open(repart_path, "rb") as f:
+    common.ZipWriteStr(info.output_zip, "repartition.sh", f.read())
+  info.script.Print("Checking GPT for init_boot and vendor_boot...")
+  info.script.AppendExtra('package_extract_file("repartition.sh", "/tmp/repartition.sh");')
+  info.script.AppendExtra('set_metadata("/tmp/repartition.sh", "uid", 0, "gid", 0, "mode", 0755);')
+  info.script.AppendExtra('ifelse(run_program("/tmp/repartition.sh") == 0, ui_print("GPT ready."), abort("GPT updated ! Reboot to recovery and Flash."));')
+  return
 
 def FullOTA_InstallEnd(info):
   OTA_InstallEnd(info)
@@ -35,4 +46,6 @@ def AddImage(info, dir, basename, dest):
 def OTA_InstallEnd(info):
   AddImage(info, "IMAGES", "dtbo.img", "/dev/block/by-name/dtbo")
   AddImage(info, "IMAGES", "vbmeta.img", "/dev/block/by-name/vbmeta")
+  AddImage(info, "IMAGES", "init_boot.img", "/dev/block/by-name/init_boot")
+  AddImage(info, "IMAGES", "vendor_boot.img", "/dev/block/by-name/vendor_boot")
   return
