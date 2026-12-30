@@ -103,15 +103,15 @@
     ],
     "CoolingDevices": [
         {
-            "Name": "thermal-cpufreq-0",
+            "Name": "cpufreq-cpu0",
             "Type": "CPU"
         },
         {
-            "Name": "thermal-cpufreq-1",
+            "Name": "cpufreq-cpu4",
             "Type": "CPU"
         },
         {
-            "Name": "thermal-gpufreq-0",
+            "Name": "devfreq-11500000.gpu",
             "Type": "GPU"
         },
         {

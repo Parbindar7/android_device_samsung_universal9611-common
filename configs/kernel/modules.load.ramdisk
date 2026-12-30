@@ -1,3 +1,8 @@
+exynos-iommu.ko
+sec_class.ko
+exynos_pm_qos.ko
+mcu_ipc.ko
+shm_ipc.ko
 ufs-exynos.ko
 phy-exynos-ufs.ko
 dw_mmc.ko
@@ -25,6 +30,8 @@ exynos9610-devfreq.ko
 exynos9610-ufc.ko
 exynos9610-g3d-pd.ko
 exynos9610_cpuhp.ko
+cpuidle-exynos9610.ko
+exynos9610-pm.ko
 exynos9610-poweroff.ko
 reboot-mode.ko
 syscon-reboot-mode.ko

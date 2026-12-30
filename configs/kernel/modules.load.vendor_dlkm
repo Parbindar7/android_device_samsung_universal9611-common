@@ -27,6 +27,7 @@ scsc_mx.ko
 scsc_mmap.ko
 scsc_bt.ko
 scsc_wlan.ko
+gnss_if.ko
 sec_modem_v1.ko
 sec_vibrator.ko
 nanohub.ko
@@ -36,6 +37,7 @@ sm5713_fuelgauge.ko
 sm5713_muic.ko
 sm5713_pd.ko
 clk-exynos-audss.ko
+snd-soc-samsung-abox.ko
 snd-soc-hdmi-codec.ko
 snd-soc-rl6231.ko
 snd-soc-rt5510.ko
