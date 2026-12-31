@@ -65,7 +65,7 @@ BOARD_MKBOOTIMG_ARGS += --second_offset $(BOARD_SECOND_OFFSET)
 BOARD_MKBOOTIMG_INIT_ARGS += --header_version $(BOARD_INIT_BOOT_HEADER_VERSION)
 
 # Kernel config
-TARGET_KERNEL_CONFIG := gki_defconfig exynos9611_m31_gki.config
+TARGET_KERNEL_CONFIG := gki_defconfig exynos9611_$(TARGET_DEVICE)_gki.config
 
 BOOT_KERNEL_MODULES := $(shell cat $(TARGET_KERNEL_SOURCE)/modules.load.ramdisk)
 BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD := $(BOOT_KERNEL_MODULES)
@@ -84,7 +84,7 @@ BOARD_DTBO_CFG := $(COMMON_PATH)/configs/kernel/$(TARGET_DEVICE).cfg
 
 ## DTB
 BOARD_INCLUDE_DTB_IN_BOOTIMG := true
-BOARD_DTB_CFG := $(COMMON_PATH)/configs/kernel/exynos9611.cfg
+BOARD_DTB_CFG := $(if $(wildcard $(COMMON_PATH)/configs/kernel/exynos9611-$(TARGET_DEVICE).cfg),$(COMMON_PATH)/configs/kernel/exynos9611-$(TARGET_DEVICE).cfg,$(COMMON_PATH)/configs/kernel/exynos9611.cfg)
 
 ## Camera
 $(call soong_config_set_bool,samsungCameraVars,usage_64bit,true)
