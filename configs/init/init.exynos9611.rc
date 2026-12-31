@@ -589,7 +589,7 @@ on fs
 # Sensorhub IIO
     chown system radio /sys/class/sensors/ssp_sensor/ssp_flush
     chown system radio /sys/class/sensors/ssp_sensor/sensor_state
-    chmod 0600 /dev/batch_io
+    chmod 0660 /dev/batch_io
     chown system system /dev/batch_io
 
 # Meta event

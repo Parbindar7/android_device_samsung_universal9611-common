@@ -67,9 +67,9 @@ BOARD_MKBOOTIMG_INIT_ARGS += --header_version $(BOARD_INIT_BOOT_HEADER_VERSION)
 # Kernel config
 TARGET_KERNEL_CONFIG := gki_defconfig exynos9611_m31_gki.config
 
-BOOT_KERNEL_MODULES := $(shell cat $(COMMON_PATH)/configs/kernel/modules.load.ramdisk)
+BOOT_KERNEL_MODULES := $(shell cat $(TARGET_KERNEL_SOURCE)/modules.load.ramdisk)
 BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD := $(BOOT_KERNEL_MODULES)
-BOARD_VENDOR_KERNEL_MODULES_LOAD := $(shell cat $(COMMON_PATH)/configs/kernel/modules.load.vendor_dlkm)
+BOARD_VENDOR_KERNEL_MODULES_LOAD := $(shell cat $(TARGET_KERNEL_SOURCE)/modules.load.vendor_dlkm)
 
 # Broken Build Rules
 BUILD_BROKEN_DUP_RULES := true

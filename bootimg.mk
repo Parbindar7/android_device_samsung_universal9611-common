@@ -4,10 +4,11 @@ UNILOADER_DEFCONFIG ?= $(TARGET_DEVICE)_defconfig
 UNILOADER_RAW_DTB ?= $(KERNEL_OUT)/arch/arm64/boot/dts/exynos/exynos9611-$(TARGET_DEVICE).dtb
 UNILOADER_CLANG_BIN ?= $(lastword $(sort $(wildcard $(abspath prebuilts/clang/host/linux-x86/clang-r*/bin))))
 UNILOADER_BOOT_HDR_VER := 2
+UNILOADER_KERNEL_IMAGE ?= $(INSTALLED_KERNEL_TARGET)
 
 $(INSTALLED_BOOTIMAGE_TARGET): $(INSTALLED_KERNEL_TARGET) $(INSTALLED_DTBIMAGE_TARGET) $(MKBOOTIMG) $(AVBTOOL)
 	$(hide) rm -rf $(UNILOADER_DIR)/blob/Image $(UNILOADER_DIR)/blob/dtb $(UNILOADER_DIR)/blob/ramdisk
-	$(hide) cp $(INSTALLED_KERNEL_TARGET) $(UNILOADER_DIR)/blob/Image
+	$(hide) cp $(UNILOADER_KERNEL_IMAGE) $(UNILOADER_DIR)/blob/Image
 	$(hide) cp $(UNILOADER_RAW_DTB) $(UNILOADER_DIR)/blob/dtb
 	$(hide) $(UNILOADER_MAKE) -C $(UNILOADER_DIR) ARCH=aarch64 LLVM=1 \
 		$(if $(UNILOADER_CLANG_BIN),PATH="$(UNILOADER_CLANG_BIN):$$PATH") \
@@ -49,7 +50,7 @@ $(INSTALLED_RECOVERYIMAGE_TARGET): $(MKBOOTIMG) $(recovery_ramdisk) $(INSTALLED_
 	$(hide) (cd $(PRODUCT_OUT)/obj/PACKAGING/recovery_dlkm_root && find lib | sort | cpio -o -H newc --quiet | gzip -9) > $(PRODUCT_OUT)/obj/PACKAGING/recovery_dlkm.cpio.gz
 	$(hide) cat $(recovery_ramdisk) $(PRODUCT_OUT)/obj/PACKAGING/recovery_dlkm.cpio.gz > $(RECOVERY_DLKM_RAMDISK)
 	$(hide) rm -rf $(UNILOADER_DIR)/blob/Image $(UNILOADER_DIR)/blob/dtb $(UNILOADER_DIR)/blob/ramdisk
-	$(hide) cp $(INSTALLED_KERNEL_TARGET) $(UNILOADER_DIR)/blob/Image
+	$(hide) cp $(UNILOADER_KERNEL_IMAGE) $(UNILOADER_DIR)/blob/Image
 	$(hide) cp $(UNILOADER_RAW_DTB) $(UNILOADER_DIR)/blob/dtb
 	$(hide) cp $(RECOVERY_DLKM_RAMDISK) $(UNILOADER_DIR)/blob/ramdisk
 	$(hide) $(UNILOADER_MAKE) -C $(UNILOADER_DIR) ARCH=aarch64 LLVM=1 \
