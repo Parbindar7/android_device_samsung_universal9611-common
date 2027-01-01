@@ -32,7 +32,7 @@ dalvik.vm.dex2oat64.enabled=true
 ## Graphics
 debug.sf.auto_latch_unsignaled=0
 debug.sf.enable_transaction_tracing=false
-debug.sf.latch_unsignaled=1
+debug.sf.latch_unsignaled=0
 debug.sf.predict_hwc_composition_strategy=0
 debug.sf.treat_170m_as_sRGB=1
 debug.sf.use_phase_offsets_as_durations=1
