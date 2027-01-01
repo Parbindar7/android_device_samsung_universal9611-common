@@ -83,7 +83,7 @@
         {
             "PowerHint": "EXPENSIVE_RENDERING",
             "Node": "GPUMinFreq",
-            "Duration": 0,
+            "Duration": 1000,
             "Value": "949000"
         }
     ]
