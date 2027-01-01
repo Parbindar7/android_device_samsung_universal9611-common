@@ -1,6 +1,94 @@
 {
     "Sensors": [
         {
+            "Name": "ap_therm",
+            "Type": "SKIN",
+            "HotThreshold": [
+                "NAN",
+                54.0,
+                62.0,
+                66.0,
+                72.0,
+                78.0,
+                92.0
+            ],
+            "HotHysteresis": [
+                0.0,
+                1.9,
+                1.9,
+                1.9,
+                1.9,
+                1.9,
+                0.0
+            ],
+            "VrThreshold": "NAN",
+            "Multiplier": 0.001,
+            "Monitor": true,
+            "BindedCdevInfo": [
+                {
+                    "CdevRequest": "thermal-cpufreq-1",
+                    "LimitInfo": [
+                        0,
+                        0,
+                        2,
+                        4,
+                        6,
+                        8,
+                        8
+                    ]
+                },
+                {
+                    "CdevRequest": "thermal-cpufreq-0",
+                    "LimitInfo": [
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0
+                    ]
+                },
+                {
+                    "CdevRequest": "thermal-gpufreq-0",
+                    "LimitInfo": [
+                        0,
+                        0,
+                        1,
+                        2,
+                        3,
+                        4,
+                        4
+                    ]
+                }
+            ]
+        },
+        {
+            "Name": "wf_therm",
+            "Type": "WIFI",
+            "HotThreshold": [
+                "NAN",
+                "NAN",
+                "NAN",
+                50.0,
+                "NAN",
+                "NAN",
+                65.0
+            ],
+            "HotHysteresis": [
+                0.0,
+                0.0,
+                0.0,
+                2.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "VrThreshold": "NAN",
+            "Multiplier": 0.001,
+            "Monitor": true
+        },
+        {
             "Name": "BIG",
             "Type": "CPU",
             "HotThreshold": [

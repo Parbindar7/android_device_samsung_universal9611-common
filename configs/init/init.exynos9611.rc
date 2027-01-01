@@ -414,6 +414,16 @@ on boot
     chown system radio /sys/devices/system/sec_os_ctrl/migrate_os
     chmod 0664 sys/devices/system/sec_os_ctrl/migrate_os
 
+    # Thermal cooling devices
+    chown system system /sys/class/thermal/cooling_device0/cur_state
+    chown system system /sys/class/thermal/cooling_device1/cur_state
+    chown system system /sys/class/thermal/cooling_device2/cur_state
+    chown system system /sys/class/thermal/cooling_device3/cur_state
+    chmod 0664 /sys/class/thermal/cooling_device0/cur_state
+    chmod 0664 /sys/class/thermal/cooling_device1/cur_state
+    chmod 0664 /sys/class/thermal/cooling_device2/cur_state
+    chmod 0664 /sys/class/thermal/cooling_device3/cur_state
+
 # Permission for USB SELECT
     chown system system /sys/class/android_usb/android0/enable
     chmod 0660 /sys/class/android_usb/android0/enable
